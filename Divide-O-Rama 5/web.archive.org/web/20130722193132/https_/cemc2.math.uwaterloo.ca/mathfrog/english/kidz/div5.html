@@ -1,0 +1,1284 @@
+<html>
+
+
+<!-- Mirrored from web.archive.org/web/20130722193132/https://cemc2.math.uwaterloo.ca/mathfrog/english/kidz/div5.shtml by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 14 Oct 2025 22:46:39 GMT -->
+<head><script type="text/javascript" src="../../../../../../../../web-static.archive.org/_static/js/bundle-playback0e4c.js?v=FC38Hc5A" charset="utf-8"></script>
+<script type="text/javascript" src="../../../../../../../../web-static.archive.org/_static/js/wombat9b8c.js?v=txqj7nKC" charset="utf-8"></script>
+<script>window.RufflePlayer=window.RufflePlayer||{};window.RufflePlayer.config={"autoplay":"on","unmuteOverlay":"hidden","showSwfDownload":true};</script>
+<script type="text/javascript" src="../../../../../../../../web-static.archive.org/_static/js/ruffle/ruffle.js"></script>
+<script type="text/javascript">
+    __wm.init("https://web.archive.org/web");
+  __wm.wombat("http://cemc2.math.uwaterloo.ca/mathfrog/english/kidz/div5.shtml","20130722193132","https://web.archive.org/","web","https://web-static.archive.org/_static/",
+	      "1374521492");
+</script>
+<link rel="stylesheet" type="text/css" href="../../../../../../../../web-static.archive.org/_static/css/banner-styles3ae1.css?v=p7PEIJWi" />
+<link rel="stylesheet" type="text/css" href="../../../../../../../../web-static.archive.org/_static/css/iconochive29a7.css?v=3PDvdIFv" />
+<!-- End Wayback Rewrite JS Include -->
+
+<link rel="shortcut icon" href="https://web.archive.org/web/20130722193132im_/https://cemc2.math.uwaterloo.ca/mathfrog/favicon.ico" type="image/x-icon">
+<title>MathFROG - Dividerama! - Grade 5</title>
+<meta name="description" content="This site has been developed to assist Grades 4, 5, and 6 teachers to integrate technology into their mathematics classrooms, through the use of online math games">
+<meta name="keywords" content="math,mathematics,maths,math games,math lessons,math exercises,mathworksheets,online math games,mathematics games,mathematics lessons,mathematics exercises,mathematics worksheets,online mathematics games,mathFROG,math education,mathematics education,math teachers,mathematics teachers,math resources, mathematics resources,fun math,grade 4 math,grade 5 math,grade 6 math,grade four math,grade five math,grade six math,grade 4,grade 5,grade 6,grade four,grade five,grade six,university of waterloo,number sense and numeration,number sense,numeration,measurement,geometry and spatial sense,geometry,spatial sense,patterning and algebra,patterning,algebra,data management and probability,data management,probability">
+<meta name="author" content="University of Waterloo CEMC">
+<style type="text/css">
+.input
+	{text-align:center}
+.style1 {font-family: "Comic Sans MS"}
+.style2 {font-size: 16pt}
+.style3 {color: #006600}
+a:link {
+	text-decoration: none;
+}
+a:visited {
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: none;
+}
+a:active {
+	text-decoration: none;
+}
+.style4 {
+	color: #006600;
+	font-size: 16pt;
+	font-family: "Comic Sans MS";
+}
+</style>
+<script language="javascript" src="../../../../../../20130722192003js_/http_/cemc2.math.uwaterloo.ca/mathfrog/english/kidz/fieldAns.js"></script>
+<script language="javascript">
+<!-- Hide the Script 
+//Adding and Subtracting Decimals
+//Written by MathFROG.ca
+
+
+//Declaration of variables
+var game_length = 16; //Number of questions in the game
+var questions = new Array(game_length);  //The array of questions
+var rightAnswer = new Array(4);	//An array holding the answers to a question in correct order
+var Remainder = 0;				//Holds the student's remainder
+var right = 0;					//Number of right answers
+var wrong = 0;					//Number of wrong answers	
+var count = 0;					//The question number currently on
+var extra = true;				//Gives a second chance
+
+var shortq=false;				//determines if the answer is a two digit number
+var startFlag = 1;
+var prevFocus = 0;
+
+
+setFieldProp('#FFFFFF','#006600','https://web.archive.org/web/20130722193132/https://cemc2.math.uwaterloo.ca/mathfrog/images/div/',3,2,2); //Initialize Pop Up Format (see fieldans.js)
+
+//Resets the Variables
+function resetGame()
+{ right = 0;
+  wrong = 0;
+  count = 0;
+  secondtry = 0;
+  extra = true;
+  Remainder = 0;
+  shortq=false;
+  
+  clearAll();
+
+  document.div5.startbutton.disabled = false;
+  document.div5.clearallbutton.disabled = true;
+  document.div5.stopgamebutton.disabled = true;
+  document.div5.checkbutton.disabled = true;
+  document.div5.remaintext.value = game_length - count;
+  document.div5.righttext.value = right;
+  document.div5.wrongtext.value = wrong;
+  document.div5.startbutton.focus();
+
+}
+
+//Randomly generates the questions
+function genQuestions()
+{ 
+  var temp = new Array;
+ 
+  for (var i = 0; i < 5; i++) // The first 4 questions...
+  {  do
+     {
+	    if (i < 2) // for the first 2 questions...
+ 		{	do
+			{	temp = genRandomNum();
+			} while (temp[0]>4) // divisor of 2-4
+			questions[i] = temp;
+		} else  // for questions 3-5
+		{	do
+			{	temp = genRandomNum();
+			} while (((temp[0]<5) || (temp[0]>8)) )	//divisor between 5 & 8
+			questions[i] = temp;
+		}
+	  } while (temp[0] >= temp[1])	// ... divisor greater than the tens digit for double digit solution
+
+  }
+  for (var i = 5; i < 7; i++) // Q's 6 & 7... 
+  {	do
+  	{ do
+		{	temp = genRandomNum();
+		} while (temp[1] != temp[0]) //	have divisor = tens digit
+	} while (temp[0]<5) // divisor between 2 and 9
+	questions[i] = temp;
+  }
+  for (var i = 7; i < 13; i++) // Q's 8-13...
+  {	do
+  	{
+		if ((i > 6) && (i < 10)) // for questions 8-10
+		{	do
+			{	temp = genRandomNum();
+			} while (((temp[0]<3) || (temp[0]>5)) )	//divisor between 3 & 5
+			questions[i] = temp;
+		} else // for questions 11-13...
+		{	do
+			{	temp = genRandomNum();
+			} while ((temp[0]<6) )	//divisor between 6 and 9 
+			questions[i] = temp;
+		}
+	} while ( (temp[0] <= temp[1]) || (temp[1] == 0) )	// ...have a divisor less than the tens digit for single digit solution
+  }
+
+	for (var i = 13; i < 16; i++) // questions 14-16 are random
+	{  do
+		{
+			temp = genRandomNum();
+			questions[i] = temp;	
+		} while (temp[0]<5)
+	}
+
+}
+
+//Randomly generates the numbers
+function genRandomNum()
+{
+  	var tempRand = new Array(4); // 3 is the number of total digits in each question
+
+	do
+	{
+	for (var j = 0; j < 4; j++)
+	  { tempRand[j] = Math.round(Math.random()*9);
+	  }
+	} while ((tempRand[0]<2) || (tempRand[1] == 0))
+		// ensures we never divide into a number less than 100 and never divide by 1 or 0
+	
+	return tempRand;
+
+}
+
+//Begins the game
+function askQuestion() 
+{ //Displays question remaining and score
+  document.div5.remaintext.value = game_length - count;
+  document.div5.righttext.value = right;
+  document.div5.wrongtext.value = wrong;
+  
+  //Places the numbers from the questions into the spots
+  document.getElementById('X01').firstChild.data = questions[count][0];
+  document.getElementById('Y0').firstChild.data = questions[count][1];
+  document.getElementById('Y1').firstChild.data = questions[count][2];
+  document.getElementById('Y2').firstChild.data = questions[count][3];
+  document.div5.checkbutton.disabled = true;
+  document.div5.startbutton.disabled = true;
+  document.div5.clearallbutton.disabled = true;
+  document.div5.stopgamebutton.disabled = false; 
+  document.div5.ans0.disabled = true;
+  document.div5.ans1.disabled = true;
+  document.div5.ans2.disabled = true;
+  document.div5.A0.disabled = true;
+  document.div5.A1.disabled = true;
+  document.div5.A2.disabled = true;
+  document.div5.B0.disabled = true;
+  document.div5.B1.disabled = true;
+  document.div5.B2.disabled = true;
+  document.div5.C0.disabled = true;
+  document.div5.C1.disabled = true;
+  document.div5.C2.disabled = true;
+  document.div5.D1.disabled = true;
+  document.div5.D2.disabled = true;
+  document.div5.E1.disabled = true;
+  document.div5.E2.disabled = true;
+  document.div5.F2.disabled = true;
+
+
+// this determines the formatting of the table 
+if (questions[count][0] <= questions[count][1]) // 3-digit solution
+{	document.getElementById('A1').style.visibility='hidden';
+	document.getElementById('A2').style.visibility='hidden';
+	document.getElementById('B2').style.visibility='hidden';
+	document.getElementById('C2').style.visibility='hidden';
+	document.div5.ans0.disabled = false;
+	document.div5.ans0.focus();
+
+}else  // 2-digit solution
+{	shortq = true;  //is a 2 digit solution
+	document.getElementById('ans0').style.visibility='hidden';
+	document.getElementById('A2').style.visibility='hidden';
+	document.getElementById('B0').style.visibility='hidden';
+	document.getElementById('C0').style.visibility='hidden';
+	document.getElementById('D1').style.visibility='hidden';
+	document.getElementById('E1').style.visibility='hidden';
+	document.getElementById('E2').style.visibility='hidden';
+	document.getElementById('horiz3').firstChild.data= "";
+	document.getElementById('F2').style.visibility='hidden';
+	document.div5.ans1.disabled = false;
+	document.div5.ans1.focus();
+}
+  
+  //Finds the right answer and stores it 
+	rightAnswer[0] = Math.floor(questions[count][1]/questions[count][0]);
+	rightAnswer[1] = Math.floor((10*questions[count][1] + questions[count][2])/questions[count][0])%10;
+	rightAnswer[2] = Math.floor((100*questions[count][1] + 10*questions[count][2] + questions[count][3])/questions[count][0])%10;
+	rightAnswer[3] = (100*questions[count][1] + 10*questions[count][2] + questions[count][3]) % questions[count][0];
+}
+
+function onlyDigits(e)
+{
+	var charCode;
+	if (!e)
+		var e = window.event;
+	if (e.keyCode) 
+		charCode = e.keyCode;
+	else if (e.which) 
+		charCode = e.which;
+
+	if (charCode > 31 && (charCode < 48 || charCode > 57))
+		return false;
+	else
+		return true;
+}
+
+function smarttab(keyLong,keyMed,keyShort)  //Figures out which box to tab to next and distributes entries of more than one digit per box
+{
+	var Last = 12;
+	var fieldlist = null;
+	var keyval = -1;
+	if (questions[count][0] <= questions[count][1])  //3-digit answer
+		{	
+		fieldlist = new Array(14);
+		fieldlist[0] = document.div5.ans0; 
+		fieldlist[1] = document.div5.A0; 
+		fieldlist[2] = document.div5.B0;
+		fieldlist[3] = document.div5.B1; 
+		fieldlist[4] = document.div5.ans1; 
+		fieldlist[5] = document.div5.C0; 
+		fieldlist[6] = document.div5.C1; 
+		fieldlist[7] = document.div5.D1; 
+		fieldlist[8] = document.div5.D2; 
+		fieldlist[9] = document.div5.ans2; 
+		fieldlist[10] = document.div5.E1; 
+		fieldlist[11] = document.div5.E2; 
+		fieldlist[12] = document.div5.F2; 
+		fieldlist[13] = document.div5.checkbutton;
+		Last = 12;
+		keyval = keyLong;
+		}
+	else if (questions[count][0] <= (questions[count][1]*10 + questions[count][2])) //2-digit answer
+		{
+		fieldlist = new Array(10);
+		fieldlist[0] = document.div5.ans1; 
+		fieldlist[1] = document.div5.A0; 
+		fieldlist[2] = document.div5.A1;
+		fieldlist[3] = document.div5.B1; 
+		fieldlist[4] = document.div5.B2; 
+		fieldlist[5] = document.div5.ans2; 
+		fieldlist[6] = document.div5.C1; 
+		fieldlist[7] = document.div5.C2; 
+		fieldlist[8] = document.div5.D2; 
+		fieldlist[9] = document.div5.checkbutton;
+		Last = 8;
+		keyval = keyMed;
+		shortq = true;
+		}
+	else   //1-digit answer
+		{
+		fieldlist = new Array(5);
+		fieldlist[0] = document.div5.ans2; 
+		fieldlist[1] = document.div5.A1; 
+		fieldlist[2] = document.div5.A2;
+		fieldlist[3] = document.div5.B2; 
+		fieldlist[4] = document.div5.checkbutotn;
+		Last = 3;
+		keyval = keyShort;
+		}
+		
+	if (fieldlist[keyval].value.length == 1)
+		{
+		fieldlist[keyval+1].disabled=false;
+		fieldlist[keyval+1].focus();
+		}
+	else 
+		{
+		fieldlist[keyval].value="";
+		}
+	
+	remainderLocation = fieldlist[Last]
+	Remainder = remainderLocation.value;
+	
+	document.div5.clearallbutton.disabled=false;
+	
+	if (fieldlist[keyval].value.length == 1)
+		clearField();
+	
+}
+
+function simple(x)			//removes leading zeros
+{
+	x=1*x;
+	return x;
+}
+
+function myColor() //changes text colors.
+{
+	if (shortq == true)
+		{
+		if ((document.div5.ans1.value == rightAnswer[1]) || (document.div5.ans1.value == ""))
+			document.div5.ans1.style.color = '#000000';
+		else
+			document.div5.ans1.style.color = '#FF0000';
+		if ((document.div5.A0.value == Math.floor((rightAnswer[1]*questions[count][0])/10)) || (document.div5.A0.value == ""))
+			document.div5.A0.style.color = '#000000';
+		else
+			document.div5.A0.style.color = '#FF0000';
+		if ((document.div5.A1.value == (rightAnswer[1]*questions[count][0])%10) || (document.div5.A1.value == ""))
+			document.div5.A1.style.color = '#000000';
+		else
+			document.div5.A1.style.color = '#FF0000';
+		if ((document.div5.B1.value == ((questions[count][1]*10+questions[count][2]) - (questions[count][0]*rightAnswer[1]))) || (document.div5.B1.value == ""))
+			document.div5.B1.style.color = '#000000';
+		else
+			document.div5.B1.style.color = '#FF0000';
+		if ((document.div5.B2.value == questions[count][3]) || (document.div5.B2.value == ""))
+			document.div5.B2.style.color = '#000000';
+		else
+			document.div5.B2.style.color = '#FF0000';
+		if ((document.div5.ans2.value == rightAnswer[2]) || (document.div5.ans2.value == ""))
+			document.div5.ans2.style.color = '#000000';
+		else
+			document.div5.ans2.style.color = '#FF0000';
+		if ((document.div5.C1.value == Math.floor((rightAnswer[2]*questions[count][0])/10)) || (document.div5.C1.value == ""))
+			document.div5.C1.style.color = '#000000';
+		else
+			document.div5.C1.style.color = '#FF0000';
+		if ((document.div5.C2.value == (rightAnswer[2]*questions[count][0])%10) || (document.div5.C2.value == ""))
+			document.div5.C2.style.color = '#000000';
+		else
+			document.div5.C2.style.color = '#FF0000';
+		if ((document.div5.D2.value == rightAnswer[3]) || (document.div5.D2.value == ""))
+			document.div5.D2.style.color = '#000000';
+		else
+			document.div5.D2.style.color = '#FF0000';
+		}
+	else
+		{
+		if ((document.div5.ans0.value == rightAnswer[0]) || (document.div5.ans0.value == ""))
+			document.div5.ans0.style.color = '#000000';
+		else
+			document.div5.ans0.style.color = '#FF0000';
+		if ((document.div5.A0.value == (rightAnswer[0]*questions[count][0])) || (document.div5.A0.value == ""))
+			document.div5.A0.style.color = '#000000';
+		else
+			document.div5.A0.style.color = '#FF0000';
+		if ((document.div5.B0.value == (questions[count][1] - (rightAnswer[0]*questions[count][0]))) || (document.div5.B0.value == ""))
+			document.div5.B0.style.color = '#000000';
+		else
+			document.div5.B0.style.color = '#FF0000';
+		if ((document.div5.B1.value == questions[count][2]) || (document.div5.B1.value == ""))
+			document.div5.B1.style.color = '#000000';
+		else
+			document.div5.B1.style.color = '#FF0000';
+		if ((document.div5.ans1.value == rightAnswer[1]) || (document.div5.ans1.value == ""))
+			document.div5.ans1.style.color = '#000000';
+		else
+			document.div5.ans1.style.color = '#FF0000';
+		if ((document.div5.C0.value == Math.floor((rightAnswer[1]*questions[count][0])/10)) || (document.div5.C0.value == ""))
+			document.div5.C0.style.color = '#000000';
+		else
+			document.div5.C0.style.color = '#FF0000';
+		if ((document.div5.C1.value == (rightAnswer[1]*questions[count][0])%10) || (document.div5.C1.value == ""))
+			document.div5.C1.style.color = '#000000';
+		else
+			document.div5.C1.style.color = '#FF0000';
+		if ((document.div5.D1.value == ((questions[count][1] - (rightAnswer[0]*questions[count][0]))*10 + questions[count][2]) - (rightAnswer[1]*questions[count][0])) || (document.div5.D1.value == ""))
+			document.div5.D1.style.color = '#000000';
+		else
+			document.div5.D1.style.color = '#FF0000';
+		if ((document.div5.D2.value == questions[count][3]) || (document.div5.D2.value == ""))
+			document.div5.D2.style.color = '#000000';
+		else
+			document.div5.D2.style.color = '#FF0000';
+		if ((document.div5.ans2.value == rightAnswer[2]) || (document.div5.ans2.value == ""))
+			document.div5.ans2.style.color = '#000000';
+		else
+			document.div5.ans2.style.color = '#FF0000';
+		if ((document.div5.E1.value == Math.floor((rightAnswer[2]*questions[count][0])/10)) || (document.div5.E1.value == ""))
+			document.div5.E1.style.color = '#000000';
+		else
+			document.div5.E1.style.color = '#FF0000';
+		if ((document.div5.E2.value == (rightAnswer[2]*questions[count][0])%10) || (document.div5.E2.value == ""))
+			document.div5.E2.style.color = '#000000';
+		else
+			document.div5.E2.style.color = '#FF0000';
+		if ((document.div5.F2.value == rightAnswer[3]) || (document.div5.F2.value == ""))
+			document.div5.F2.style.color = '#000000';
+		else
+			document.div5.F2.style.color = '#FF0000';
+		}
+}
+
+function myMinus(row,type)
+{
+	document.getElementById('minussignA').innerHTML = "";
+	document.getElementById('minussignC').innerHTML = "";
+	document.getElementById('minussignE').innerHTML = "";
+	
+	if (type)
+		{
+		document.getElementById('minussignA').innerHTML = "";
+		document.getElementById('minussignC').innerHTML = "";
+		document.getElementById('minussignE').innerHTML = "";
+		document.getElementById('minussign'+row).innerHTML = "&ndash;";
+		}
+
+}
+
+function instructor(boxValLong,boxValShort)
+	{
+		
+	if (startFlag == 1)
+		{
+		if (document.div5.instBox.checked)
+			{
+			document.getElementById("instField").innerHTML = "Press <b>Start</b> to begin.";
+			document.div5.startbutton.focus();
+			}
+		else
+			document.getElementById("instField").innerHTML = "";
+		}
+	else if (boxValLong == "box")
+		{
+	
+		fieldlistshort = new Array();
+		fieldlistshort[0] = document.div5.ans1;
+		fieldlistshort[1] = document.div5.A0;
+		fieldlistshort[2] = document.div5.A1;
+		fieldlistshort[3] = document.div5.B1;
+		fieldlistshort[4] = document.div5.B2;
+		fieldlistshort[5] = document.div5.ans2;
+		fieldlistshort[6] = document.div5.C1; 
+		fieldlistshort[7] = document.div5.C2;
+		fieldlistshort[8] = document.div5.D2; 
+		fieldlistshort[9] = document.div5.checkbutton; 
+		
+		fieldlistlong = new Array();
+		fieldlistlong[0] = document.div5.ans0; 
+		fieldlistlong[1] = document.div5.A0; 
+		fieldlistlong[2] = document.div5.B0;
+		fieldlistlong[3] = document.div5.B1; 
+		fieldlistlong[4] = document.div5.ans1; 
+		fieldlistlong[5] = document.div5.C0; 
+		fieldlistlong[6] = document.div5.C1; 
+		fieldlistlong[7] = document.div5.D1;
+		fieldlistlong[8] = document.div5.D2;
+		fieldlistlong[9] = document.div5.ans2;
+		fieldlistlong[10] = document.div5.E1;
+		fieldlistlong[11] = document.div5.E2;
+		fieldlistlong[12] = document.div5.F2;
+		fieldlistlong[13] = document.div5.checkbutton; 
+	
+		if (document.div5.instBox.checked)
+			{
+			document.getElementById("instField").innerHTML = "Instructions will appear here.";
+			myColor();
+			}
+		else
+			{
+			document.getElementById("instField").innerHTML = "";
+			document.div5.ans0.style.color = '#000000';
+			document.div5.ans1.style.color = '#000000';
+			document.div5.ans2.style.color = '#000000';
+			document.div5.A0.style.color = '#000000';
+			document.div5.A1.style.color = '#000000';
+			document.div5.A2.style.color = '#000000';
+			document.div5.B0.style.color = '#000000';
+			document.div5.B1.style.color = '#000000';
+			document.div5.B2.style.color = '#000000';
+			document.div5.C0.style.color = '#000000';
+			document.div5.C1.style.color = '#000000';
+			document.div5.C2.style.color = '#000000';
+			document.div5.D1.style.color = '#000000';
+			document.div5.D2.style.color = '#000000';
+			document.div5.E1.style.color = '#000000';
+			document.div5.E2.style.color = '#000000';
+			document.div5.F2.style.color = '#000000';
+			} 
+		if (shortq == true)
+			fieldlistshort[prevFocus].focus();
+		else
+			fieldlistlong[prevFocus].focus();
+		}
+	else
+		{
+		if (shortq == true)
+			{
+			var boxVal = boxValShort;
+			}
+		else
+			{
+			var boxVal = boxValLong;
+			}
+		if (document.div5.instBox.checked)
+			{
+			if (shortq == true)
+				{
+				if (boxVal == 0)
+					document.getElementById("instField").innerHTML = "How many times does "+questions[count][0]+" go into "+questions[count][1]+questions[count][2]+"?";
+				else if (boxVal == 1)
+					{
+					if (document.div5.ans1.value == rightAnswer[1])
+						{
+						document.getElementById("instField").innerHTML = "What is "+document.div5.ans1.value+" &times; "+questions[count][0]+"?";
+						document.div5.ans1.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";	
+						document.div5.ans1.style.color = '#FF0000';
+						}
+					}
+				else if (boxVal == 2)
+					{
+					if (document.div5.A0.value == Math.floor((rightAnswer[1]*questions[count][0])/10))
+						{
+						document.getElementById("instField").innerHTML = "What is "+document.div5.ans1.value+" &times; "+questions[count][0]+"?";
+						document.div5.A0.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";	
+						document.div5.A0.style.color = '#FF0000';
+						}
+					}
+				else if (boxVal == 3)
+					{
+					if (document.div5.A1.value == (rightAnswer[1]*questions[count][0])%10)
+						{
+						document.getElementById("instField").innerHTML = "What is "+questions[count][1]+questions[count][2]+" - "+simple(document.div5.A0.value+document.div5.A1.value)+"?";
+						document.div5.A1.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";	
+						document.div5.A1.style.color = '#FF0000';
+						}
+					}
+				else if (boxVal == 4)
+					{
+					if (document.div5.B1.value == ((questions[count][1]*10+questions[count][2]) - (questions[count][0]*rightAnswer[1])))
+						{
+						document.getElementById("instField").innerHTML = "Bring down the "+questions[count][3]+".";
+						document.div5.B1.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";
+						document.div5.B1.style.color = '#FF0000';
+						}
+					}
+				else if (boxVal == 5)
+					{
+					if (document.div5.B2.value == questions[count][3])
+						{
+						document.getElementById("instField").innerHTML = "How many times does "+questions[count][0]+" go into "+simple(document.div5.B1.value+document.div5.B2.value)+"?";
+						document.div5.B2.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";
+						document.div5.B2.style.color = '#FF0000';
+						}
+					}
+				else if (boxVal == 6)
+					{
+					if (document.div5.ans2.value == rightAnswer[2])
+						{
+						document.getElementById("instField").innerHTML = "What is "+document.div5.ans2.value+" &times; "+questions[count][0]+"?";
+						document.div5.ans2.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";
+						document.div5.ans2.style.color = '#FF0000';
+						}
+					}
+				else if (boxVal == 7)
+					{
+					if (document.div5.C1.value == Math.floor((rightAnswer[2]*questions[count][0])/10))
+						{
+						document.getElementById("instField").innerHTML = "What is "+document.div5.ans2.value+" &times; "+questions[count][0]+"?";
+						document.div5.C1.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";
+						document.div5.C1.style.color = '#FF0000';
+						}
+					}
+				else if (boxVal == 8)
+					{
+					if (document.div5.C2.value == (rightAnswer[2]*questions[count][0])%10)
+						{
+						document.getElementById("instField").innerHTML = "What is "+simple(document.div5.B1.value+document.div5.B2.value)+" - "+simple(document.div5.C1.value+document.div5.C2.value)+".";
+						document.div5.C2.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";
+						document.div5.C2.style.color = '#FF0000';
+						}
+					} 
+				else
+					{
+					if (document.div5.D2.value == rightAnswer[3])
+						{
+						document.getElementById("instField").innerHTML = 'Click <b>Check Answer</b> or press <b>Enter</b>';
+						document.div5.D2.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";	
+						document.div5.D2.style.color = '#FF0000';
+						}
+					}
+				}
+			else
+				{
+				if (boxVal == 0)
+					{
+					document.getElementById("instField").innerHTML = "How many times does "+questions[count][0]+" go into "+questions[count][1]+"?";
+					}
+				else if (boxVal == 1)
+					{
+					if (document.div5.ans0.value == rightAnswer[0])
+						{
+						document.getElementById("instField").innerHTML = "What is "+document.div5.ans0.value+" &times; "+questions[count][0]+"?";
+						document.div5.ans0.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";					
+						document.div5.ans0.style.color = '#FF0000';
+						}
+					}
+				else if (boxVal == 2)
+					{
+					if (document.div5.A0.value == (rightAnswer[0]*questions[count][0]))
+						{
+						document.getElementById("instField").innerHTML = "What is "+questions[count][1]+" - "+document.div5.A0.value+"?";
+						document.div5.A0.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";
+						document.div5.A0.style.color = '#FF0000';
+						}
+					}
+				else if (boxVal == 3)
+					{
+					if (document.div5.B0.value == (questions[count][1] - (rightAnswer[0]*questions[count][0])))
+						{
+						document.getElementById("instField").innerHTML = "Bring down the "+questions[count][2]+".";
+						document.div5.B0.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";
+						document.div5.B0.style.color = '#FF0000';
+						}
+					}
+				else if (boxVal == 4)
+					{
+					if (document.div5.B1.value == questions[count][2])
+						{
+						document.getElementById("instField").innerHTML = "How many times does "+questions[count][0]+" go into "+simple(document.div5.B0.value+document.div5.B1.value)+"?";
+						document.div5.B1.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";
+						document.div5.B1.style.color = '#FF0000';
+						}
+					}
+				else if (boxVal == 5)
+					{
+					if (document.div5.ans1.value == rightAnswer[1])
+						{
+						document.getElementById("instField").innerHTML = "What is "+document.div5.ans1.value+" &times; "+questions[count][0]+"?";
+						document.div5.ans1.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";
+						document.div5.ans1.style.color = '#FF0000';
+						}
+					}
+				else if (boxVal == 6)
+					{
+					if (document.div5.C0.value == Math.floor((rightAnswer[1]*questions[count][0])/10))
+						{
+						document.getElementById("instField").innerHTML = "What is "+document.div5.ans1.value+" &times; "+questions[count][0]+"?";
+						document.div5.C0.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";
+						document.div5.C0.style.color = '#FF0000';
+						}
+					}
+				else if (boxVal == 7)
+					{
+					if (document.div5.C1.value == (rightAnswer[1]*questions[count][0])%10)
+						{
+						document.getElementById("instField").innerHTML = "What is "+simple(document.div5.B0.value+document.div5.B1.value)+" - "+simple(document.div5.C0.value+document.div5.C1.value)+"?";
+						document.div5.C1.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";
+						document.div5.C1.style.color = '#FF0000';
+						}
+					}
+				else if (boxVal == 8)
+					{
+					if (document.div5.D1.value == ((questions[count][1] - (rightAnswer[0]*questions[count][0]))*10 + questions[count][2]) - (rightAnswer[1]*questions[count][0]))
+						{
+						document.getElementById("instField").innerHTML = "Bring down the "+questions[count][3]+".";
+						document.div5.D1.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";
+						document.div5.D1.style.color = '#FF0000';
+						}
+					}
+				else if (boxVal == 9)
+					{
+					if (document.div5.D2.value == questions[count][3])
+						{
+						document.getElementById("instField").innerHTML = "How many times does "+questions[count][0]+" go into "+simple(document.div5.D1.value+document.div5.D2.value)+"?";
+						document.div5.D2.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";
+						document.div5.D2.style.color = '#FF0000';
+						}
+					}
+				else if (boxVal == 10)
+					{
+					if (document.div5.ans2.value == rightAnswer[2])
+						{
+						document.getElementById("instField").innerHTML = "What is "+document.div5.ans2.value+" &times; "+questions[count][0]+"?";
+						document.div5.ans2.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";
+						document.div5.ans2.style.color = '#FF0000';
+						}
+					}
+				else if (boxVal == 11)
+					{
+					if (document.div5.E1.value == Math.floor((rightAnswer[2]*questions[count][0])/10))
+						{
+						document.getElementById("instField").innerHTML = "What is "+document.div5.ans2.value+" &times; "+questions[count][0]+"?";
+						document.div5.E1.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";
+						document.div5.E1.style.color = '#FF0000';
+						}
+					}
+				else if (boxVal == 12)
+					{
+					if (document.div5.E2.value == (rightAnswer[2]*questions[count][0])%10)
+						{
+						document.getElementById("instField").innerHTML = "What is "+simple(document.div5.D1.value+document.div5.D2.value)+" - "+simple(document.div5.E1.value+document.div5.E2.value)+"?";
+						document.div5.E2.style.color = '#000000';
+						}	
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";
+						document.div5.E2.style.color = '#FF0000';
+						}
+					}
+				else
+					{
+					if (document.div5.F2.value == rightAnswer[3])
+						{
+						document.getElementById("instField").innerHTML = 'Click <b>Check Answer</b> or press <b>Enter</b>';
+						document.div5.F2.style.color = '#000000';
+						}
+					else
+						{
+						document.getElementById("instField").innerHTML = "Please correct your last entry.";
+						document.div5.F2.style.color = '#FF0000';
+						}
+					}
+				}
+			}
+		else
+			{
+			document.getElementById("instField").innerHTML = "";
+			}
+		prevFocus = boxVal;
+		}
+}
+
+function Reset()  //Clears all the input values
+{
+  document.div5.ans0.value = "";
+  document.div5.ans1.value = "";
+  document.div5.ans2.value = "";
+  document.div5.A0.value = "";
+  document.div5.A1.value = "";
+  document.div5.A2.value = "";
+  document.div5.B0.value = "";
+  document.div5.B1.value = "";
+  document.div5.B2.value = "";
+  document.div5.C0.value = "";
+  document.div5.C1.value = "";
+  document.div5.C2.value = "";
+  document.div5.D1.value = "";
+  document.div5.D2.value = "";
+  document.div5.E1.value = "";
+  document.div5.E2.value = "";
+  document.div5.F2.value = "";
+  document.div5.ans0.style.color = '#000000';
+  document.div5.ans1.style.color = '#000000';
+  document.div5.ans2.style.color = '#000000';
+  document.div5.A0.style.color = '#000000';
+  document.div5.A1.style.color = '#000000';
+  document.div5.A2.style.color = '#000000';
+  document.div5.B0.style.color = '#000000';
+  document.div5.B1.style.color = '#000000';
+  document.div5.B2.style.color = '#000000';
+  document.div5.C0.style.color = '#000000';
+  document.div5.C1.style.color = '#000000';
+  document.div5.C2.style.color = '#000000';
+  document.div5.D1.style.color = '#000000';
+  document.div5.D2.style.color = '#000000';
+  document.div5.E1.style.color = '#000000';
+  document.div5.E2.style.color = '#000000';
+  document.div5.F2.style.color = '#000000';
+  document.getElementById('minussignA').innerHTML = "";
+  document.getElementById('minussignC').innerHTML = "";
+  document.getElementById('minussignE').innerHTML = "";
+
+  
+  if (questions[count][0] <= questions[count][1]) // long question with 3-digit answer
+  {	document.div5.ans0.focus();
+  } else if (questions[count][0] <= (questions[count][1]*10 + questions[count][2])) // 2-digit answer
+  { document.div5.ans1.focus();
+  } else
+  { document.div5.ans2.focus();
+  }
+  
+}
+
+function clearAll()
+{  //Clear all the answer spaces
+
+  document.getElementById('ans0').style.visibility='visible';
+  document.getElementById('ans1').style.visibility='visible';
+  document.getElementById('ans2').style.visibility='visible';
+  document.getElementById('A0').style.visibility='visible';
+  document.getElementById('A1').style.visibility='visible';
+  document.getElementById('A2').style.visibility='visible';
+  document.getElementById('B0').style.visibility='visible';
+  document.getElementById('B1').style.visibility='visible';
+  document.getElementById('B2').style.visibility='visible';
+  document.getElementById('C0').style.visibility='visible';
+  document.getElementById('C1').style.visibility='visible';
+  document.getElementById('C2').style.visibility='visible';
+  document.getElementById('D1').style.visibility='visible';
+  document.getElementById('D2').style.visibility='visible';
+  document.getElementById('E1').style.visibility='visible';
+  document.getElementById('E2').style.visibility='visible';
+  document.getElementById('horiz3').firstChild.data= "––––––––––";
+  document.getElementById('F2').style.visibility='visible';
+  document.getElementById('horiz2').firstChild.data= "––––––––––––––––";
+  document.div5.ans0.value = "";
+  document.div5.ans1.value = ""; 
+  document.div5.ans2.value = "";
+  document.div5.ans0.style.color = '#000000';
+  document.div5.ans1.style.color = '#000000';
+  document.div5.ans2.style.color = '#000000';  
+  document.getElementById('X01').firstChild.data = "";
+  document.getElementById('Y0').firstChild.data = "";
+  document.getElementById('Y1').firstChild.data = "";
+  document.getElementById('Y2').firstChild.data = "";
+  document.div5.A0.value = "";
+  document.div5.A1.value = "";
+  document.div5.A2.value = "";
+  document.div5.B0.value = "";
+  document.div5.B1.value = "";
+  document.div5.B2.value = "";
+  document.div5.C0.value = "";
+  document.div5.C1.value = "";
+  document.div5.C2.value = "";
+  document.div5.D1.value = "";
+  document.div5.D2.value = "";
+  document.div5.E1.value = "";
+  document.div5.E2.value = "";
+  document.div5.F2.value = "";
+  document.div5.A0.style.color = '#000000';
+  document.div5.A1.style.color = '#000000';
+  document.div5.A2.style.color = '#000000';
+  document.div5.B0.style.color = '#000000';
+  document.div5.B1.style.color = '#000000';
+  document.div5.B2.style.color = '#000000';
+  document.div5.C0.style.color = '#000000';
+  document.div5.C1.style.color = '#000000';
+  document.div5.C2.style.color = '#000000';
+  document.div5.D1.style.color = '#000000';
+  document.div5.D2.style.color = '#000000';
+  document.div5.E1.style.color = '#000000';
+  document.div5.E2.style.color = '#000000';
+  document.div5.F2.style.color = '#000000';
+  document.getElementById('minussignA').innerHTML = "";
+  document.getElementById('minussignC').innerHTML = "";
+  document.getElementById('minussignE').innerHTML = "";
+
+}
+
+//Checks the answer
+function checkAnswer()
+{
+   if (document.div5.ans0.value == rightAnswer[0] && document.div5.ans1.value == rightAnswer[1]
+    && document.div5.ans2.value == rightAnswer[2] && Remainder == rightAnswer[3])
+   { fieldUp("Correct!",-1);
+     right++;
+	 count++;
+	 extra = true;
+	 shortq = false;
+   } else if (extra == true)
+   { fieldUp("Incorrect. <br>Please try again.",-1);
+   	 extra = false; 
+   } else
+   { 	if (questions[count][0] <= questions[count][1]) // long question with 3-digit answer
+   		{ fieldUp("Incorrect.<br>Correct answer is " + rightAnswer[0] + rightAnswer[1] + rightAnswer[2] + "<br>Remainder is " + rightAnswer[3],-1);
+		} else if (questions[count][0] <= (questions[count][1]*10 + questions[count][2])) // 2-digit answer
+		{ fieldUp("Incorrect.<br>Correct answer is " + rightAnswer[1] + rightAnswer[2] + "<br>Remainder is " + rightAnswer[3],-1);
+		} else // 1-digit solution
+		{ fieldUp("Incorrect.<br>Correct answer is " + rightAnswer[1] + "<br>Remainder is " + rightAnswer[3],-1);
+		}
+
+     wrong++;
+	 count++;
+	 extra = true;
+	 Remainder = 0;
+	 shortq=false;
+   }
+   clearAll();
+   
+   //Checks if all questions are asked
+   if (count < game_length)
+   { askQuestion();
+   } else
+   { document.div5.remaintext.value = game_length - count;
+ 	 document.div5.righttext.value = right;
+ 	 document.div5.wrongtext.value = wrong;
+   	 fieldUp ("Game over! <br>You got " + right + " right <br>and " + wrong + " wrong.",right/game_length);
+	 resetGame();
+	 document.div5.instBox.checked = false;
+     document.getElementById("instField").innerHTML = "";
+   }
+}
+
+
+function checkHandler(e) {
+	var code;
+	if (!e)
+		{
+		var e = window.event;
+		}
+	if (e.keyCode) 
+		code = e.keyCode;
+	else if (e.which) 
+		code = e.which;
+	if (code == 13)
+		{
+		checkAnswer();
+		}
+/*	if (code == 32)
+		{
+		var browser = navigator.userAgent.toLowerCase();
+		if (browser.indexOf("safari")!=-1)
+			checkAnswer();
+		}*/
+}
+
+function skip(obj){
+    if (questions[count][0] <= questions[count][1])
+	{
+	   if(obj.id == "C0" && Math.floor((rightAnswer[1]*questions[count][0])/10) == "0")
+	   {
+		   obj.value = "0";
+		   smarttab(5,-1,-1); 
+	   }
+		
+	   if(obj.id == "E1" && Math.floor((rightAnswer[2]*questions[count][0])/10) == "0")
+	   {
+		   obj.value = "0";
+	    	smarttab(10,-1,-1);
+	   }
+	}
+	else if  (questions[count][0] <= (questions[count][1]*10 + questions[count][2]))
+	{
+	   if(obj.id == "C1" && Math.floor((rightAnswer[2]*questions[count][0])/10) == "0")
+	   {
+	      obj.value = "0";
+		  smarttab(6,6,-1);
+	   }
+	}
+		  
+
+}
+
+
+-->
+</script>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"></head>
+
+<body style="margin-left:0; margin-top:0; margin-right:0;" background="../../../../../../20130722185630im_/http_/cemc2.math.uwaterloo.ca/mathfrog/images/bricks.gif" onload="preloadField();">
+
+<table border="0" cellpadding="0" cellspacing="0" width="100%" align="left">
+<tr>
+<td height="103" colspan="4" background="../../../../../../20130722185630im_/http_/cemc2.math.uwaterloo.ca/mathfrog/images/bricks.gif">
+	<div align="center"><img src="../../../../../../20130722185632im_/http_/cemc2.math.uwaterloo.ca/mathfrog/images/NEWMathFROG_header2.gif" border="0"></div></td>
+</tr>
+<tr>
+<td width="11%" background="../../../../../../20130722185630im_/http_/cemc2.math.uwaterloo.ca/mathfrog/images/bricks.gif" valign="top" height="300"></td>
+<td colspan="2" valign="top" bgcolor="#006600">
+<!-- Begin Game -->
+
+<div align="center">
+<form onsubmit="return false;" name="div5" method="post">
+<table border="0" width="563" height="240">
+<tr>
+  <td align="center" colspan="2">
+    <p><b><font size="+3" color="#FFFF00">Dividerama!</font>
+    </b>
+    <p align="center"><font size="+1" color="#FFFFFF">Complete each division question.</font>
+	<br><font size="+1" color="#FFFFFF">To correct an error, press "Reset".</font>
+	<br><font size="+1" color="#FFFFFF">To quit, press "Stop".</font>   
+    <p>
+    <input type="button" name="startbutton" value="Start" onclick="startFlag=0;resetGame();clearField();genQuestions();askQuestion();">
+    <input type="button" name="clearallbutton" value="Reset" onclick="Reset();document.div5.clearallbutton.disabled = true;" disabled="true">
+	<input type="button" name="stopgamebutton" value="Stop" onclick="startFlag=1;instructor();resetGame();clearField();" disabled="true">
+ <p style="color:#FFFF00;font-size:20px"><input type="checkbox" id="instBox" name="instBox" onclick="instructor('box');">
+ Check this box for he<span class="style2">lp</span><br><br>
+    <span style="color:#FFFFFF;font-size:24px" id="instField"></span></p>  </td>
+</tr>
+
+<tr valign="top">
+  <td align="left" width="328"><br>  
+
+<table border="0" cellspacing="0" cellpadding="3" style="border-collapse:collapse">
+ <!-- Answer Row -->
+ <tr align="center">
+  <td valign="top" style="padding:0in 5.4pt 0in 5.4pt"></td>
+  <td valign="top" style="border:none;border-bottom:solid windowtext 2.0pt;padding:0in 5.4pt 0in 5.4pt">
+  	<input type="text" id="ans0" name="ans0" size="1" maxlength="1" class="input" value="" onkeypress="return onlyDigits(event)" onkeyup="smarttab(0,-1,-1)" onfocus="instructor(0,-1);myMinus();this.value='';this.style.color='#000000';this.style.backgroundColor='#999999'" onblur="this.style.backgroundColor='#FFFFFF'"></td>
+  <td valign="top" style="border:none;border-bottom:solid windowtext 2.0pt;padding:0in 5.4pt 0in 5.4pt">
+  	<input type="text" id="ans1" name="ans1" size="1" maxlength="1" class="input" value="" onkeypress="return onlyDigits(event)" onkeyup="smarttab(4,0,-1)" onfocus="instructor(4,0);myMinus();this.value='';this.style.color='#000000';this.style.backgroundColor='#999999'" onblur="this.style.backgroundColor='#FFFFFF'"></td>
+  <td valign="top" style="border:none;border-bottom:solid windowtext 2.0pt;padding:0in 5.4pt 0in 5.4pt">
+  	<input type="text" id="ans2" name="ans2" size="1" maxlength="1" class="input" value="" onkeypress="return onlyDigits(event)" onkeyup="smarttab(9,5,0)" onfocus="instructor(9,5);myMinus();this.value='';this.style.color='#000000';this.style.backgroundColor='#999999'" onblur="this.style.backgroundColor='#FFFFFF'"></td>
+ </tr>
+ 
+ <!-- Question Row -->
+ <tr align="center">
+  <td valign="top" style="border:none;border-right:solid windowtext 2.0pt;padding:0in 5.4pt 0in 5.4pt"><font size="+3" color="#FFFF00"><b><span id="X01">X</span></b></font></td>
+  <td valign="top" style="border:none;padding:0in 5.4pt 0in 5.4pt"><font size="+3" color="#FFFF00"><b><span id="Y0">Y</span></b></font></td>
+  <td valign="top" style="border:none;padding:0in 5.4pt 0in 5.4pt"><font size="+3" color="#FFFF00"><b><span id="Y1">Y</span></b></font></td>
+  <td valign="top" style="border:none;padding:0in 5.4pt 0in 5.4pt"><font size="+3" color="#FFFF00"><b><span id="Y2">Y</span></b></font></td>
+ </tr>
+ 
+ <!-- Row A -->
+ <tr align="center">
+  <td valign="top" style="padding:0in 5.4pt 0in 5.4pt">
+  	<font size="+2" color="#FFFF00"><b><span id="minussignA"></span></b></font></td>
+  <td valign="top" style="padding:0in 5.4pt 0in 5.4pt">
+  	<input type="text" id="A0" name="A0" size="1" maxlength="1" class="input" value="" onkeypress="return onlyDigits(event)" onkeyup="smarttab(1,1,-1)" onfocus="instructor(1,1);myMinus();this.value='';this.style.color='#000000';this.style.backgroundColor='#999999'" onblur="this.style.backgroundColor='#FFFFFF'"></td>
+  <td valign="top" style="padding:0in 5.4pt 0in 5.4pt">
+  	<input type="text" id="A1" name="A1" size="1" maxlength="1" class="input" value="" onkeypress="return onlyDigits(event)" onkeyup="smarttab(-1,2,1)" onfocus="instructor(-1,2);myMinus();this.value='';this.style.color='#000000';this.style.backgroundColor='#999999'" onblur="this.style.backgroundColor='#FFFFFF'"></td>
+  <td valign="top" style="padding:0in 5.4pt 0in 5.4pt">
+  	<input type="text" id="A2" name="A2" size="1" maxlength="1" class="input" value="" onkeypress="return onlyDigits(event)" onkeyup="smarttab(-1,-1,2)" onfocus="instructor(-1,0);myMinus();this.value='';this.style.color='#000000';this.style.backgroundColor='#999999'" onblur="this.style.backgroundColor='#FFFFFF'"></td>
+ </tr>
+ 
+ <!-- Horizontal Line 1 Row -->
+ <tr align="center">
+ <td valign="top" style="padding:0in 5.4pt 0in 5.4pt">
+  <p class="MsoNormal"> </p></td>
+  <td colspan="3"><span id="horiz1">––––––––––––––––</span></td>
+ </tr>
+ 
+ <!-- Row B -->
+ <tr align="center">
+  <td valign="top" style="padding:0in 5.4pt 0in 5.4pt">
+  <p class="MsoNormal"> </p></td>
+  <td valign="top" style="padding:0in 5.4pt 0in 5.4pt">
+  	<input type="text" id="B0" name="B0" size="1" maxlength="1" class="input" value="" onkeypress="return onlyDigits(event)" onkeyup="smarttab(2,-1,-1)" onfocus="instructor(2,-1);myMinus('A',!shortq);this.value='';this.style.color='#000000';this.style.backgroundColor='#999999'" onblur="this.style.backgroundColor='#FFFFFF'"></td>
+  <td align="top" style="padding:0in 5.4pt 0in 5.4pt">
+  	<input type="text" id="B1" name="B1" size="1" maxlength="1" class="input" value="" onkeypress="return onlyDigits(event)" onkeyup="smarttab(3,3,-1)" onfocus="instructor(3,3);myMinus('A',shortq);this.value='';this.style.color='#000000';this.style.backgroundColor='#999999'" onblur="this.style.backgroundColor='#FFFFFF'"></td>
+  <td align="top" style="padding:0in 5.4pt 0in 5.4pt">
+  	<input type="text" id="B2" name="B2" size="1" maxlength="1" class="input" value="" onkeypress="return onlyDigits(event)" onkeyup="smarttab(-1,4,3)" onfocus="instructor(-1,4);myMinus();this.value='';this.style.color='#000000';this.style.backgroundColor='#999999'" onblur="this.style.backgroundColor='#FFFFFF'"></td>
+ </tr>
+ 
+  <!-- Row C -->
+ <tr align="center">
+  <td valign="top" style="padding:0in 5.4pt 0in 5.4pt">
+  	<font size="+2" color="#FFFF00"><b><span id="minussignC"></span></b></font></td>
+  <td valign="top" style="padding:0in 5.4pt 0in 5.4pt">
+  	<input type="text" id="C0" name="C0" size="1" maxlength="1" class="input" value="" onkeypress="return onlyDigits(event)" onkeyup="smarttab(5,-1,-1)" onfocus="instructor(5,-1);myMinus();this.value='';this.style.color='#000000';this.style.backgroundColor='#999999';skip(this)" onblur="this.style.backgroundColor='#FFFFFF'"></td>
+  <td align="top" style="padding:0in 5.4pt 0in 5.4pt">
+  	<input type="text" id="C1" name="C1" size="1" maxlength="1" class="input" value="" onkeypress="return onlyDigits(event)" onkeyup="smarttab(6,6,-1)" onfocus="instructor(6,6);myMinus();this.value='';this.style.color='#000000';this.style.backgroundColor='#999999';skip(this)" onblur="this.style.backgroundColor='#FFFFFF'"></td>
+  <td align="top" style="padding:0in 5.4pt 0in 5.4pt">
+  	<input type="text" id="C2" name="C2" size="1" maxlength="1" class="input" value="" onkeypress="return onlyDigits(event)" onkeyup="smarttab(-1,7,-1)" onfocus="instructor(-1,7);myMinus();this.value='';this.style.color='#000000';this.style.backgroundColor='#999999'" onblur="this.style.backgroundColor='#FFFFFF'"></td>
+ </tr>
+ 
+ <!-- Horizontal Line 2 Row -->
+ <tr align="center">
+ <td valign="top" style="padding:0in 5.4pt 0in 5.4pt">
+  <p class="MsoNormal"> </p></td>
+  <td colspan="3"><span id="horiz2">––––––––––––––––</span></td>
+ </tr>
+ 
+ <!-- Row D -->
+ <tr align="center">
+  <td valign="top" style="padding:0in 5.4pt 0in 5.4pt">
+  <p class="MsoNormal"> </p></td>
+  <td valign="top" style="padding:0in 5.4pt 0in 5.4pt"></td>
+  <td align="top" style="padding:0in 5.4pt 0in 5.4pt">
+  	<input type="text" id="D1" name="D1" size="1" maxlength="1" class="input" value="" onkeypress="return onlyDigits(event)" onkeyup="smarttab(7,-1,-1)" onfocus="instructor(7,-1);myMinus('C',!shortq);this.value='';this.style.color='#000000';this.style.backgroundColor='#999999'" onblur="this.style.backgroundColor='#FFFFFF'"></td>
+  <td align="top" style="padding:0in 5.4pt 0in 5.4pt">
+  	<input type="text" id="D2" name="D2" size="1" maxlength="1" class="input" value="" onkeypress="return onlyDigits(event)" onkeyup="smarttab(8,8,-1)" onfocus="instructor(8,8);myMinus('C',shortq);this.value='';this.style.color='#000000';this.style.backgroundColor='#999999'" onblur="this.style.backgroundColor='#FFFFFF'"></td>
+ </tr>
+ 
+ <!-- Row E -->
+ <tr align="center">
+  <td valign="top" style="padding:0in 5.4pt 0in 5.4pt">
+  <p class="MsoNormal"> </p></td>
+    <td valign="top" style="padding:0in 5.4pt 0in 5.4pt">
+  	<font size="+2" color="#FFFF00"><b><span id="minussignE"></span></b></font></td>
+  <td align="top" style="padding:0in 5.4pt 0in 5.4pt">
+  	<input type="text" id="E1" name="E1" size="1" maxlength="1" class="input" value="" onkeypress="return onlyDigits(event)" onkeyup="smarttab(10,-1,-1)" onfocus="instructor(10,-1);myMinus();this.value='';this.style.color='#000000';this.style.backgroundColor='#999999';skip(this)" onblur="this.style.backgroundColor='#FFFFFF'"></td>
+  <td align="top" style="padding:0in 5.4pt 0in 5.4pt">
+  	<input type="text" id="E2" name="E2" size="1" maxlength="1" class="input" value="" onkeypress="return onlyDigits(event)" onkeyup="smarttab(11,-1,-1)" onfocus="instructor(11,-1);myMinus();this.value='';this.style.color='#000000';this.style.backgroundColor='#999999'" onblur="this.style.backgroundColor='#FFFFFF'"></td>
+ </tr>
+ 
+ <!-- Horizontal Line 3 Row -->
+ <tr align="center">
+ <td valign="top" style="padding:0in 5.4pt 0in 5.4pt">
+  <p class="MsoNormal"> </p></td>
+   <td valign="top" style="padding:0in 5.4pt 0in 5.4pt">
+  <p class="MsoNormal"> </p></td>
+  <td colspan="2"><span id="horiz3">––––––––––</span></td>
+ </tr>
+ 
+ <!-- Row F -->
+ <tr align="center">
+  <td valign="top" style="padding:0in 5.4pt 0in 5.4pt">
+  <p class="MsoNormal"> </p></td>
+  <td valign="top" style="padding:0in 5.4pt 0in 5.4pt"></td>
+  <td align="top" style="padding:0in 5.4pt 0in 5.4pt"></td>
+  <td align="top" style="padding:0in 5.4pt 0in 5.4pt">
+  	<input type="text" id="F2" name="F2" size="1" maxlength="1" class="input" value="" onkeypress="return onlyDigits(event)" onkeyup="smarttab(12,-1,-1)" onfocus="instructor(12,-1);myMinus('E',!shortq);this.value='';this.style.color='#000000';this.style.backgroundColor='#999999'" onblur="this.style.backgroundColor='#FFFFFF'"></td>
+ </tr>
+</table>  </td>
+  <td valign="top" align="left">
+    <br>
+    <input type="text" name="righttext" size="2" value="0" readonly onfocus="blur();">
+    <font color="#FFFFFF">correct </font><br>
+    <input type="text" name="wrongtext" size="2" value="0" readonly onfocus="blur();"> <font color="#FFFFFF">incorrect </font><br>
+	<input type="text" name="remaintext" size="2" value="0" readonly onfocus="blur();"> <font color="#FFFFFF">questions remaining </font>
+    
+   	<br><br><br>
+    <!--Notification Field-->
+    <table id="fieldTable" align="center" cellpadding="0" cellspacing="0" height="104" width="248">
+    <tr height="100">
+    <td id="imageLeft" width="100"></td>
+    <td id="message" width="146" valign="middle" align="center"><h3 style="size:-2;color:#FFFFFF">Please enable Javascript to run this game!</h3></td> 
+    </tr>
+    </table>
+    <!--End Notification Field-->  </td>
+</tr>
+</table>
+<br><input type="button" name="checkbutton" value="Check Answer" onfocus="instructor(13,-1);" onkeyup="checkHandler(event);" onclick="checkAnswer();" disabled="true"><br>
+</form>
+</div>
+<td width="5%" background="../../../../../../20130722185630im_/http_/cemc2.math.uwaterloo.ca/mathfrog/images/bricks.gif"></td>
+</tr>
+<script language="javascript">
+	//Reset the game before playing
+	clearField();
+	resetGame();
+	
+</script>
+
+
+<!-- End game -->
+
+<tr><td width="11%" height="48"><div align="right" class="style8">
+        <div align="left"></div>
+      </div>        
+    <span class="style11"><font style="font-size:14pt;colour:#FFFFFF"><a href="https://web.archive.org/web/20130722190504/http://cemc2.math.uwaterloo.ca/mathfrog/english/kidz/index.shtml"></a></font></span></td>
+    <td width="39%"><div align="right" class="style8">
+        <div align="left"><font style="font-size:14pt;colour:#FFFFFF"><span class="style1 style2 style3"><a href="https://web.archive.org/web/20130722190504/http://cemc2.math.uwaterloo.ca/mathfrog/english/kidz/index.shtml" class="style3">Return to KIDZ Menu</a></span></font></div>
+      </div></td>
+
+
+      <td width="39%"><div align="right" class="style8">
+        <div align="right"><font style="font-size:14pt;colour:#FFFFFF"><a href="https://web.archive.org/web/20130722193132/https://cemc2.math.uwaterloo.ca/mathfrog/english/teacher/index.shtml" class="style4">Return to Parents &amp; Teachers Menu</a></font></div>
+      </div></td>
+    <td width="5%">&nbsp;</td>
+    <td width="6%"><div align="right" class="style8"></div></td>
+</table>
+
+<!-- BEGIN Google Analytics Tracking Code -->
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://web.archive.org/web/20130722193132/https://ssl." : "https://web.archive.org/web/20130722193132/http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("UA-7519762-1");
+pageTracker._trackPageview();
+} catch(err) {}</script>
+<!-- END Google Analytics Tracking Code -->
+
+</body>
+
+
+<!-- Mirrored from web.archive.org/web/20130722193132/https://cemc2.math.uwaterloo.ca/mathfrog/english/kidz/div5.shtml by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 14 Oct 2025 22:46:44 GMT -->
+</html><!--
+     FILE ARCHIVED ON 19:31:32 Jul 22, 2013 AND RETRIEVED FROM THE
+     INTERNET ARCHIVE ON 22:46:45 Oct 14, 2025.
+     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.
+
+     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.
+     SECTION 108(a)(3)).
+-->
+<!--
+playback timings (ms):
+  captures_list: 0.621
+  exclusion.robots: 0.035
+  exclusion.robots.policy: 0.024
+  esindex: 0.01
+  cdx.remote: 65.908
+  LoadShardBlock: 250.383 (3)
+  PetaboxLoader3.datanode: 70.107 (4)
+  PetaboxLoader3.resolve: 198.023 (2)
+  load_resource: 183.754
+-->
